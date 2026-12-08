@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-171319-2551-NecklaceFlippingSequenceAbsoluteCutOverhead",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "A bisection of an open necklace assigns every bead to one of two shares. It is fair if both shares contain the same number of beads of each colour. A cut is a gap between consecutive beads assigned to different shares.\n\nA fair flipping sequence starts from a fair bisection and at each step exchanges two beads of the same colour from opposite shares. Each bead changes shares exactly once over the whole sequence, so the final bisection swaps the two initial shares. Write $\\operatorname{cut}(N)$ for the least $r$ such that $N$ admits a fair flipping sequence in which each bisection, including the initial and final ones, has at most $r$ cuts.\n\nDoes there exist an absolute constant $C\\in\\mathbb{N}$ such that $\\operatorname{cut}(N)\\le k+C$ for every open necklace $N$ with $k$ colours, each occurring an even number of times? The same $C$ must work for every $k$, every necklace length and every colour order.",
+          "title": "Alon–Grabarz–Grytczuk–Więcławska Question 4.11, second question, on an absolute cut overhead for fair flipping sequences",
+          "value": "A uniform bound would quantify the additional cuts needed to move from a fair bisection to its complement by exchanging each bead exactly once. Proposition 4.10 makes an additive overhead of at least two necessary."
+        },
+        "zh": {
+          "statement": "开链项链的一次二分把每颗珠子分到两份中的一份。若两份中每种颜色的珠子数都相等，则称该二分公平。相邻两颗珠子分属不同份时，它们之间的间隙计为一个切口。\n\n公平翻转序列从一个公平二分出发，每步从两份中各取一颗同色珠子并交换。整个序列中，每颗珠子恰好换边一次，所以最终的二分把初始的两份互换。在一个公平翻转序列中，对所有二分（包括初始和最终二分）取切口数的最大值。记 $\\operatorname{cut}(N)$ 为 $N$ 的所有公平翻转序列中，这一最大值的最小值。\n\n是否存在绝对常数 $C\\in\\mathbb{N}$，使得对每条有 $k$ 种颜色且每种颜色均出现偶数次的开链项链 $N$，都有 $\\operatorname{cut}(N)\\le k+C$？同一个 $C$ 必须适用于所有颜色数、项链长度和颜色排列。",
+          "title": "Alon–Grabarz–Grytczuk–Więcławska 问题 4.11 第二问探讨公平翻转序列的切口数能否统一控制在颜色数加一个常数以内",
+          "value": "统一上界将量化从公平二分过渡到其互补二分、且每颗珠子恰好交换一次所需的额外切口数。由命题 4.10 可知，统一的附加切口数至少为 2。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Noga Alon",
+          "Zuzanna Grabarz",
+          "Jarosław Grytczuk",
+          "Marta Więcławska"
+        ],
+        "locator": "Section 4.6, Question 4.11, second question, printed and PDF p. 15.",
+        "path": "README.md",
+        "prior_credit": "Alon, Grabarz, Grytczuk and Więcławska construct a sequence with at most two cuts for one colour (Corollary 4.2) and prove a k+1 upper bound when each colour occurs exactly twice (Theorem 4.7). Their Propositions 4.9 and 4.10 give, for each k ≥ 2, a necklace whose fair flipping sequences require at least k+2 cuts in some bisection. Every admissible absolute constant is therefore at least 2.",
+        "revision": "87ae34519f46999506df551a8bdbcb2c5571348c",
+        "sha256": "fee254f24a6a165c92ca3cdf11bcc74a2fe98fc7e4f05f47b623b7fe3343fb44"
+      },
+      "state": "preparing",
+      "target_digest": "697ff49911f56ee8d8a3f1b647e604b1611a28bd83dd06a6825052dbae4e36f7"
+    }
+  }
 }
