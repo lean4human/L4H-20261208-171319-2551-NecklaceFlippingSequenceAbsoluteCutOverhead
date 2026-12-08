@@ -24,6 +24,30 @@
           "value": "统一上界将量化从公平二分过渡到其互补二分、且每颗珠子恰好交换一次所需的额外切口数。由命题 4.10 可知，统一的附加切口数至少为 2。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty necklace has k=m=0 and zero cuts. There are m+1 stages including both endpoints.",
+        "correspondence": {
+          "conclusion": "There is one C for which each necklace admits a fair flipping sequence with at most k+C cuts at every stage.",
+          "correspondence": "Enumerating the two initial shares by exchange step gives the bijection in the target. Conversely, its Bool labels put one bead of each same-colour pair in each share, at every stage. Its bijectivity makes each bead switch sides at its unique exchange step. All m+1 rows, including the endpoints, satisfy the cut bound exactly when the sequence witnesses the inequality for the minimum defined in §4.3. The finite gap count counts adjacent changes as in Definition 1.1 and §4.1. Even multiplicities imply even length. Surjectivity counts the colours actually used. The empty input imposes no condition on C, and rounding up to a natural number preserves any finite real bound. The existential C has scope over all necklaces, as required by the second question in §4.6.",
+          "definitions": "Definition 1.1 and §§4.1, 4.3 give linear cuts, ordered flipping sequences, fairness and the minimum cut parameter.",
+          "hypotheses": "A finite open necklace has k occupied colours with even multiplicities.",
+          "reviewer": "site-review-jEK1uaXQhzio5u204QV-PC70ALlkzjvWVk7quzHTfzo",
+          "scope": "The first question specifies C=2. This second question asks for existence of C. Conjecture 4.13 concerns graph walks allowing repeated flips. The second question remains open in v1.",
+          "source_statement": "Question 4.11, second question, §4.6, p. 15, arXiv:2612.09956v1. Is cut(N) ≤ k + C for some absolute constant C?"
+        },
+        "dependencies": "The three declared Mathlib imports suffice to compile the frozen Lean target.",
+        "domains": "Finite linear bead positions, occupied colours and natural cut counts.",
+        "evidence": {
+          "audit_sha256": "6391a782e8a7293601d774254c18836795459a91a7e45ac13c152136185ffa81",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d395417f29154d7974994f2de5c044f4008031f780979e93945668989505142b"
+        },
+        "nonvacuity": "Every even fibre can be paired. The paper provides bounded one-colour and Gauss cases, and its lower bounds force C≥2.",
+        "preparer": "site-publication-87ae34519f46999506df551a8bdbcb2c5571348c",
+        "reviewer": "site-review-jEK1uaXQhzio5u204QV-PC70ALlkzjvWVk7quzHTfzo",
+        "source_sha256": "fee254f24a6a165c92ca3cdf11bcc74a2fe98fc7e4f05f47b623b7fe3343fb44",
+        "target_digest": "697ff49911f56ee8d8a3f1b647e604b1611a28bd83dd06a6825052dbae4e36f7"
+      },
       "source": {
         "authors": [
           "Noga Alon",
@@ -37,7 +61,7 @@
         "revision": "87ae34519f46999506df551a8bdbcb2c5571348c",
         "sha256": "fee254f24a6a165c92ca3cdf11bcc74a2fe98fc7e4f05f47b623b7fe3343fb44"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "697ff49911f56ee8d8a3f1b647e604b1611a28bd83dd06a6825052dbae4e36f7"
     }
   }

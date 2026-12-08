@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Each colour present has positive even multiplicity.",
+      "id": "necklace-domain",
+      "lean_fragment": "∀ (k m : ℕ) (colour : Fin (2 * m) → Fin k),\n    Function.Surjective colour →\n    (∀ c : Fin k, Even ((Finset.univ.filter fun bead => colour bead = c).card)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A fair flipping sequence starts from a fair bisection and at each step exchanges two beads of the same colour from opposite shares.",
+      "id": "ordered-exchange-pairs",
+      "lean_fragment": "∃ schedule : Fin m × Bool ≃ Fin (2 * m),\n      (∀ step : Fin m, colour (schedule (step, false)) = colour (schedule (step, true)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each bead changes shares exactly once over the whole sequence, so the final bisection swaps the two initial shares.",
+      "id": "stages-and-endpoints",
+      "lean_fragment": "if step.val < t.val then !initialSide else initialSide",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A cut is a gap between consecutive beads assigned to different shares.",
+      "id": "linear-cuts",
+      "lean_fragment": "(Finset.univ.filter fun gap : Fin (n - 1) =>\n    side ⟨gap.val, by omega⟩ ≠ side ⟨gap.val + 1, by omega⟩).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist an absolute constant $C\\in\\mathbb{N}$ such that $\\operatorname{cut}(N)\\le k+C$ for every open necklace $N$ with $k$ colours, each occurring an even number of times?",
+      "id": "uniform-overhead",
+      "lean_fragment": "∃ C : ℕ, ∀ (k m : ℕ) (colour : Fin (2 * m) → Fin k),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each bisection, including the initial and final ones, has at most $r$ cuts.",
+      "id": "all-stage-bound",
+      "lean_fragment": "∀ t : Fin (m + 1), necklaceFlippingCutCount (necklaceFlippingSide schedule t) ≤ k + C",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-87ae34519f46999506df551a8bdbcb2c5571348c",
+  "reading": {
+    "en": {
+      "contribution": "The question asks for one additive cut allowance across all necklaces. Proposition 4.10 forces any such allowance to be at least two.",
+      "credit": "Noga Alon, Zuzanna Grabarz, Jarosław Grytczuk and Marta Więcławska ask the question in Fair splitting of necklaces with valued beads, arXiv:2612.09956v1 (6 December 2026), §4.6, Question 4.11, second sentence, p. 15. Corollary 4.2, Theorem 4.7 and Propositions 4.9–4.10 establish the cited special cases and lower bounds.",
+      "motivation": "How many cuts are needed to move from a fair bisection to its complement when each bead changes sides exactly once?",
+      "statement": "A bisection of an open necklace assigns every bead to one of two shares. It is fair if both shares contain the same number of beads of each colour. A cut is a gap between consecutive beads assigned to different shares.\n\nA fair flipping sequence starts from a fair bisection and at each step exchanges two beads of the same colour from opposite shares. Each bead changes shares exactly once over the whole sequence, so the final bisection swaps the two initial shares. Write $\\operatorname{cut}(N)$ for the least $r$ such that $N$ admits a fair flipping sequence in which each bisection, including the initial and final ones, has at most $r$ cuts.\n\nDoes there exist an absolute constant $C\\in\\mathbb{N}$ such that $\\operatorname{cut}(N)\\le k+C$ for every open necklace $N$ with $k$ colours, each occurring an even number of times? The same $C$ must work for every $k$, every necklace length and every colour order.",
+      "title": "Alon–Grabarz–Grytczuk–Więcławska Question 4.11, second question, on an absolute cut overhead for fair flipping sequences"
+    },
+    "zh": {
+      "contribution": "本题询问是否存在适用于所有项链的统一附加切口数。命题 4.10 表明任何这样的附加量至少为 2。",
+      "credit": "Noga Alon、Zuzanna Grabarz、Jarosław Grytczuk 与 Marta Więcławska 在《Fair splitting of necklaces with valued beads》arXiv:2612.09956v1（2026 年 12 月 6 日）第 4.6 节第 15 页的问题 4.11 第二问提出本题。原文推论 4.2、定理 4.7 及命题 4.9–4.10 给出特例和下界。",
+      "motivation": "每颗珠子恰好换边一次时，从公平二分过渡到互补二分需要多少切口？",
+      "statement": "开链项链的一次二分把每颗珠子分到两份中的一份。若两份中每种颜色的珠子数都相等，则称该二分公平。相邻两颗珠子分属不同份时，它们之间的间隙计为一个切口。\n\n公平翻转序列从一个公平二分出发，每步从两份中各取一颗同色珠子并交换。整个序列中，每颗珠子恰好换边一次，所以最终的二分把初始的两份互换。在一个公平翻转序列中，对所有二分（包括初始和最终二分）取切口数的最大值。记 $\\operatorname{cut}(N)$ 为 $N$ 的所有公平翻转序列中，这一最大值的最小值。\n\n是否存在绝对常数 $C\\in\\mathbb{N}$，使得对每条有 $k$ 种颜色且每种颜色均出现偶数次的开链项链 $N$，都有 $\\operatorname{cut}(N)\\le k+C$？同一个 $C$ 必须适用于所有颜色数、项链长度和颜色排列。",
+      "title": "Alon–Grabarz–Grytczuk–Więcławska 问题 4.11 第二问探讨公平翻转序列的切口数能否统一控制在颜色数加一个常数以内"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-171319-2551-NecklaceFlippingSequenceAbsoluteCutOverhead",
+  "review_scope": {
+    "boundary_cases": "The empty necklace has k=m=0 and zero cuts. There are m+1 stages including both endpoints.",
+    "correspondence": {
+      "conclusion": "There is one C for which each necklace admits a fair flipping sequence with at most k+C cuts at every stage.",
+      "correspondence": "Enumerating the two initial shares by exchange step gives the bijection in the target. Conversely, its Bool labels put one bead of each same-colour pair in each share, at every stage. Its bijectivity makes each bead switch sides at its unique exchange step. All m+1 rows, including the endpoints, satisfy the cut bound exactly when the sequence witnesses the inequality for the minimum defined in §4.3. The finite gap count counts adjacent changes as in Definition 1.1 and §4.1. Even multiplicities imply even length. Surjectivity counts the colours actually used. The empty input imposes no condition on C, and rounding up to a natural number preserves any finite real bound. The existential C has scope over all necklaces, as required by the second question in §4.6.",
+      "definitions": "Definition 1.1 and §§4.1, 4.3 give linear cuts, ordered flipping sequences, fairness and the minimum cut parameter.",
+      "hypotheses": "A finite open necklace has k occupied colours with even multiplicities.",
+      "reviewer": "site-review-jEK1uaXQhzio5u204QV-PC70ALlkzjvWVk7quzHTfzo",
+      "scope": "The first question specifies C=2. This second question asks for existence of C. Conjecture 4.13 concerns graph walks allowing repeated flips. The second question remains open in v1.",
+      "source_statement": "Question 4.11, second question, §4.6, p. 15, arXiv:2612.09956v1. Is cut(N) ≤ k + C for some absolute constant C?"
+    },
+    "dependencies": "The three declared Mathlib imports suffice to compile the frozen Lean target.",
+    "domains": "Finite linear bead positions, occupied colours and natural cut counts.",
+    "nonvacuity": "Every even fibre can be paired. The paper provides bounded one-colour and Gauss cases, and its lower bounds force C≥2.",
+    "preparer": "site-publication-87ae34519f46999506df551a8bdbcb2c5571348c",
+    "reviewer": "site-review-jEK1uaXQhzio5u204QV-PC70ALlkzjvWVk7quzHTfzo",
+    "source_sha256": "fee254f24a6a165c92ca3cdf11bcc74a2fe98fc7e4f05f47b623b7fe3343fb44",
+    "target_digest": "697ff49911f56ee8d8a3f1b647e604b1611a28bd83dd06a6825052dbae4e36f7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Noga Alon",
+      "Zuzanna Grabarz",
+      "Jarosław Grytczuk",
+      "Marta Więcławska"
+    ],
+    "locator": "Section 4.6, Question 4.11, second question, printed and PDF p. 15.",
+    "path": "README.md",
+    "prior_credit": "Alon, Grabarz, Grytczuk and Więcławska construct a sequence with at most two cuts for one colour (Corollary 4.2) and prove a k+1 upper bound when each colour occurs exactly twice (Theorem 4.7). Their Propositions 4.9 and 4.10 give, for each k ≥ 2, a necklace whose fair flipping sequences require at least k+2 cuts in some bisection. Every admissible absolute constant is therefore at least 2.",
+    "revision": "87ae34519f46999506df551a8bdbcb2c5571348c",
+    "sha256": "fee254f24a6a165c92ca3cdf11bcc74a2fe98fc7e4f05f47b623b7fe3343fb44"
+  },
+  "source_digest": "fee254f24a6a165c92ca3cdf11bcc74a2fe98fc7e4f05f47b623b7fe3343fb44",
+  "sources": {
+    "README.md": {
+      "sha256": "fee254f24a6a165c92ca3cdf11bcc74a2fe98fc7e4f05f47b623b7fe3343fb44"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Nat.Even\nimport Mathlib.Data.Finset.Card\nimport Mathlib.Data.Fintype.Basic\n\n/-- The side of a bead after `t` exchanges in the ordered matching. -/\ndef necklaceFlippingSide {m : ℕ} (schedule : Fin m × Bool ≃ Fin (2 * m))\n    (t : Fin (m + 1)) (bead : Fin (2 * m)) : Bool :=\n  let (step, initialSide) := schedule.symm bead\n  if step.val < t.val then !initialSide else initialSide\n\n/-- Count changes of side between consecutive beads of the open necklace. -/\ndef necklaceFlippingCutCount {n : ℕ} (side : Fin n → Bool) : ℕ :=\n  (Finset.univ.filter fun gap : Fin (n - 1) =>\n    side ⟨gap.val, by omega⟩ ≠ side ⟨gap.val + 1, by omega⟩).card\n\n/-- Alon–Grabarz–Grytczuk–Więcławska, Question 4.11, second question. -/\ndef wishpool_target_prop : Prop :=\n  ∃ C : ℕ, ∀ (k m : ℕ) (colour : Fin (2 * m) → Fin k),\n    Function.Surjective colour →\n    (∀ c : Fin k, Even ((Finset.univ.filter fun bead => colour bead = c).card)) →\n    ∃ schedule : Fin m × Bool ≃ Fin (2 * m),\n      (∀ step : Fin m, colour (schedule (step, false)) = colour (schedule (step, true))) ∧\n      ∀ t : Fin (m + 1), necklaceFlippingCutCount (necklaceFlippingSide schedule t) ≤ k + C\n",
+    "state": "preparing",
+    "target_digest": "697ff49911f56ee8d8a3f1b647e604b1611a28bd83dd06a6825052dbae4e36f7"
+  },
+  "target_id": "proposition"
+}
