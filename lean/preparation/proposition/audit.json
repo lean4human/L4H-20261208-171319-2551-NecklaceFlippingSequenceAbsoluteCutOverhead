@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Even colour counts imply even total length. The empty word with k=m=0 has an empty schedule and zero cuts.",
+      "clause": "necklace-domain",
+      "conclusion": "A schedule is required for every necklace in the domain.",
+      "definitions": "Fin (2 * m) represents the linearly ordered bead positions. Fin k labels the colours.",
+      "dependencies": "The hypotheses use Mathlib finite sets, finite types and natural evenness.",
+      "hypotheses": "Surjectivity counts exactly the occupied colours. Every colour fibre has even cardinality.",
+      "nonvacuity": "The two-bead, one-colour necklace meets both hypotheses, as do the paper’s even-multiplicity examples.",
+      "quantifiers": "The universals range over k, half the bead count m, and every colour word of this size.",
+      "scope_and_credit": "The domain agrees with §§1.1, 4.1 and 4.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty schedule has zero steps. A two-bead necklace of one colour has one same-colour pair.",
+      "clause": "ordered-exchange-pairs",
+      "conclusion": "At every stage each pair contributes one bead of its colour to each side. The next pair is still on its initial sides.",
+      "definitions": "A step indexes a pair of initially opposite beads. The two Bool values label the initial shares.",
+      "dependencies": "The equivalence supplies disjointness, coverage and inverse indexing.",
+      "hypotheses": "The bijection partitions the beads into disjoint pairs. The colour equality makes each pair monochromatic.",
+      "nonvacuity": "Every even fibre can be paired before any cut constraint is imposed.",
+      "quantifiers": "Each necklace has its own schedule, and colour equality is required for every exchange step.",
+      "scope_and_credit": "The matching is the one in §4.1 with the fairness condition of §4.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m=0 the endpoints coincide on the empty necklace.",
+      "clause": "stages-and-endpoints",
+      "conclusion": "Successive stages switch just the two beads of the next pair. The sides at stage m are the complements of the sides at stage 0.",
+      "definitions": "schedule.symm gives a bead’s step and initial side. At stage t exactly the first t pairs have switched.",
+      "dependencies": "The side function uses finite indices and Boolean negation.",
+      "hypotheses": "Each exchange step occurs once and the schedule is a bijection.",
+      "nonvacuity": "For m=1 the two stages exhibit the initial bisection and its complement.",
+      "quantifiers": "Each bead belongs to one step. Stages run from 0 through m.",
+      "scope_and_credit": "This is §4.1’s once-per-bead flipping sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lengths zero and one have no gaps. There is no wraparound edge.",
+      "clause": "linear-cuts",
+      "conclusion": "The computed value counts the changes of letter in the flipping-matrix row.",
+      "definitions": "The count is the cardinality of the gaps i with different sides at i and i+1.",
+      "dependencies": "Mathlib cardinality counts the selected gaps and omega discharges position bounds.",
+      "hypotheses": "Each indexed gap gives two valid consecutive bead positions.",
+      "nonvacuity": "A pair of differently assigned neighbouring beads contributes one gap.",
+      "quantifiers": "Each gap index ranges over the adjacent pairs in the original order.",
+      "scope_and_credit": "Definition 1.1 and §4.1 count the same gaps.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty instance is satisfied for every C.",
+      "clause": "uniform-overhead",
+      "conclusion": "Each necklace must admit a fair flipping sequence under the one universal additive allowance.",
+      "definitions": "The cut parameter of §4.3 is the least bound attained by a fair sequence.",
+      "dependencies": "The target uses the ordered matching, stage-side function and open-necklace cut count.",
+      "hypotheses": "Even multiplicities give an unconstrained fair sequence. Rounding a finite real constant up to a natural number preserves the bound.",
+      "nonvacuity": "The paper’s lower-bound examples force an admissible C to be at least two.",
+      "quantifiers": "The same C serves all k, m and colour orders.",
+      "scope_and_credit": "Noga Alon, Zuzanna Grabarz, Jarosław Grytczuk and Marta Więcławska ask this in the second sentence of Question 4.11, §4.6, p. 15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both the initial and complementary final bisections are included.",
+      "clause": "all-stage-bound",
+      "conclusion": "An all-stage witness at budget k+C is equivalent to cut(N) ≤ k+C.",
+      "definitions": "Fin (m + 1) indexes all m+1 rows of the flipping matrix.",
+      "dependencies": "The gap count uses the original bead order at each stage.",
+      "hypotheses": "Every stage represents a fair bisection by the same-colour pair property.",
+      "nonvacuity": "The attainable natural cut bounds form a nonempty set by pairing within each even fibre.",
+      "quantifiers": "The bound holds at every stage of the chosen schedule.",
+      "scope_and_credit": "Section 4.3 supplies the all-stage minimum. The first question of 4.11 fixes C=2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d395417f29154d7974994f2de5c044f4008031f780979e93945668989505142b",
+  "repository": "lean4human/L4H-20261208-171319-2551-NecklaceFlippingSequenceAbsoluteCutOverhead",
+  "reviewer_operation": "site-review-jEK1uaXQhzio5u204QV-PC70ALlkzjvWVk7quzHTfzo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Enumerating the two initial shares by exchange step gives the bijection in the target. Conversely, its Bool labels put one bead of each same-colour pair in each share, at every stage. Its bijectivity makes each bead switch sides at its unique exchange step. All m+1 rows, including the endpoints, satisfy the cut bound exactly when the sequence witnesses the inequality for the minimum defined in §4.3. The finite gap count counts adjacent changes as in Definition 1.1 and §4.1. Even multiplicities imply even length. Surjectivity counts the colours actually used. The empty input imposes no condition on C, and rounding up to a natural number preserves any finite real bound. The existential C has scope over all necklaces, as required by the second question in §4.6.",
+  "source_digest": "fee254f24a6a165c92ca3cdf11bcc74a2fe98fc7e4f05f47b623b7fe3343fb44",
+  "target_id": "proposition"
+}
